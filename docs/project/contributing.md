@@ -11,12 +11,12 @@ TanzaniaGeo is a free, community-driven project. Developers can contribute corre
 
 | You want to | Do this |
 |---|---|
-| Report a wrong, missing or misplaced place | Open a *Data correction* issue in `tanzania-geo-data`, with evidence |
+| Report a wrong, missing or misplaced place | Open a *Data correction* issue in [tanzania-geo-data](https://github.com/TanzaniaDevKit/tanzania-geo-data), with evidence |
 | Report a bug in an SDK | Open a *Bug report* issue in that SDK's repository |
 | Suggest an improvement or a feature | Open a *Feature request* issue in the repository it concerns |
 | Fix something yourself | Open a pull request. Each repository's `CONTRIBUTING.md` has the setup steps and what a change needs |
 | Build an integration for another framework | Build it on an SDK, and tell the project about it in an issue |
-| Improve this documentation | Open an issue or a pull request in `tanzania-geo-docs` |
+| Improve this documentation | Open an issue or a pull request in [tanzania-geo-docs](https://github.com/TanzaniaDevKit/tanzania-geo-docs) |
 
 [Support](/project/support#report-an-issue) lists which repository each kind of report belongs in.
 
@@ -43,10 +43,10 @@ Corrections never change an identifier. A corrected name keeps its `id`.
 
 | Change | Belongs in |
 |---|---|
-| A name, a missing or misplaced record | The canonical dataset (`tanzania-geo-data`), as a declared correction with evidence |
+| A name, a missing or misplaced record | The canonical dataset ([tanzania-geo-data](https://github.com/TanzaniaDevKit/tanzania-geo-data)), as a declared correction with evidence |
 | What an operation returns | The API contract in the data repository first: its text, the reference implementation and the shared test cases. Then every SDK |
 | A bug or improvement in one language | That SDK's repository, with a test |
-| This website | The documentation repository (`tanzania-geo-docs`) |
+| This website | The documentation repository ([tanzania-geo-docs](https://github.com/TanzaniaDevKit/tanzania-geo-docs)) |
 
 SDKs never edit the data and never diverge from the contract. A behaviour change that reaches only one SDK is a bug.
 

@@ -27,6 +27,7 @@ const sdks = [
     install: "npm install tanzania-geo",
     note: "Node.js and browsers. ESM and CommonJS, typed, tree-shakeable.",
     link: "/sdk/javascript",
+    repository: "https://github.com/TanzaniaDevKit/tanzania-geo-js",
   },
   {
     name: "Python",
@@ -34,6 +35,7 @@ const sdks = [
     install: "pip install tanzania-geo",
     note: "Python 3.10 and later. Typed, immutable records, no dependencies.",
     link: "/sdk/python",
+    repository: "https://github.com/TanzaniaDevKit/tanzania-geo-python",
   },
   {
     name: "PHP",
@@ -41,6 +43,7 @@ const sdks = [
     install: "composer require tanzaniadevkit/tanzania-geo",
     note: "PHP 8.2 and later. Any framework or none, no extensions.",
     link: "/sdk/php",
+    repository: "https://github.com/TanzaniaDevKit/tanzania-geo-php",
   },
   {
     name: "Laravel",
@@ -48,6 +51,7 @@ const sdks = [
     install: "composer require tanzaniadevkit/laravel-geo",
     note: "A facade, a container service and a validation rule. Laravel 12 and 13.",
     link: "/sdk/laravel",
+    repository: "https://github.com/TanzaniaDevKit/tanzania-geo-laravel",
   },
   {
     name: "Dart / Flutter",
@@ -55,6 +59,7 @@ const sdks = [
     install: "dart pub add tanzania_geo",
     note: "Pure Dart and synchronous. No plugin, no assets, no platform code.",
     link: "/sdk/dart",
+    repository: "https://github.com/TanzaniaDevKit/tanzania-geo-dart",
   },
 ];
 </script>
@@ -262,8 +267,8 @@ const sdks = [
         <h2 id="tg-ecosystem-title" class="tg-h2">Use it from the language you already write</h2>
         <p class="tg-lead">
           Five SDKs, one behaviour. The packages are not on the registries yet, so the commands
-          below are the ones they will use: until the first releases, each SDK installs from a clone
-          of its repository, as the
+          below are the ones they will use: until the first releases, each SDK installs from its
+          GitHub repository, as the
           <a :href="withBase('/guide/installation')">installation guide</a> shows.
         </p>
         <div class="tg-sdks">
@@ -276,6 +281,9 @@ const sdks = [
             <p>{{ sdk.note }}</p>
             <a class="tg-more" :href="withBase(sdk.link)">
               {{ sdk.name }} documentation <span aria-hidden="true">→</span>
+            </a>
+            <a class="tg-source" :href="sdk.repository" :aria-label="`${sdk.name} source on GitHub`">
+              Source on GitHub
             </a>
           </article>
         </div>
@@ -391,6 +399,7 @@ const sdks = [
         <div class="tg-actions">
           <a class="tg-btn" :href="withBase('/project/contributing')">How to contribute</a>
           <a class="tg-btn tg-btn-quiet" :href="withBase('/project/support')">Report an issue</a>
+          <a class="tg-btn tg-btn-quiet" href="https://github.com/TanzaniaDevKit">TanzaniaGeo on GitHub</a>
         </div>
       </div>
     </section>
@@ -920,6 +929,18 @@ const sdks = [
 
 .tg-sdk p {
   flex: 1;
+}
+
+.tg-source {
+  margin-top: 6px;
+  color: var(--vp-c-text-2);
+  font-size: 13.5px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tg-source:hover {
+  color: var(--vp-c-brand-1);
 }
 
 .tg-more {

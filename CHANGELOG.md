@@ -28,3 +28,13 @@ changing.
   security policy, code of conduct, support.
 - Runnable examples for every code sample, and checks for data, facts, API
   signatures, examples, links, behaviour in the browser and accessibility.
+- Links to the seven TanzaniaGeo repositories in the TanzaniaDevKit
+  organization on GitHub, a GitHub link in the navigation and an "Edit this
+  page" link on every written page.
+- Instructions for installing each SDK from its GitHub repository until the
+  first registry releases.
+- Preparation for GitHub Pages: a configurable base path and public address, a
+  sitemap and canonical addresses when the address is known, and
+  `npm run check:pages`, which builds the site for its base path and checks
+  every page on a server that behaves as GitHub Pages does. The site has not
+  been deployed, and there is no deployment workflow.

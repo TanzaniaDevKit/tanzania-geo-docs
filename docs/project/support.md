@@ -22,17 +22,17 @@ The search box at the top of every page searches the whole site, and works offli
 
 ## Report an issue {#report-an-issue}
 
-TanzaniaGeo is a free, community-driven project, and support is given through the issue trackers of its repositories. Open the issue in the repository the problem belongs to; each one has templates that ask for what is needed.
+TanzaniaGeo is a free, community-driven project, and support is given through the issue trackers of its repositories, which are in the [TanzaniaDevKit](https://github.com/TanzaniaDevKit) organization on GitHub. Open the issue in the repository the problem belongs to; each one has templates that ask for what is needed.
 
 | The problem is with | Repository | Template |
 |---|---|---|
-| A place: misspelled, missing, duplicated or under the wrong parent | `tanzania-geo-data` | Data correction |
-| The JavaScript / TypeScript SDK | `tanzania-geo-js` | Bug report |
-| The Python SDK | `tanzania-geo-python` | Bug report |
-| The PHP SDK | `tanzania-geo-php` | Bug report |
-| The Laravel package | `tanzania-geo-laravel` | Bug report |
-| The Dart / Flutter SDK | `tanzania-geo-dart` | Bug report |
-| This website or the data explorer | `tanzania-geo-docs` | Documentation problem |
+| A place: misspelled, missing, duplicated or under the wrong parent | [tanzania-geo-data](https://github.com/TanzaniaDevKit/tanzania-geo-data/issues) | Data correction |
+| The JavaScript / TypeScript SDK | [tanzania-geo-js](https://github.com/TanzaniaDevKit/tanzania-geo-js/issues) | Bug report |
+| The Python SDK | [tanzania-geo-python](https://github.com/TanzaniaDevKit/tanzania-geo-python/issues) | Bug report |
+| The PHP SDK | [tanzania-geo-php](https://github.com/TanzaniaDevKit/tanzania-geo-php/issues) | Bug report |
+| The Laravel package | [tanzania-geo-laravel](https://github.com/TanzaniaDevKit/tanzania-geo-laravel/issues) | Bug report |
+| The Dart / Flutter SDK | [tanzania-geo-dart](https://github.com/TanzaniaDevKit/tanzania-geo-dart/issues) | Bug report |
+| This website or the data explorer | [tanzania-geo-docs](https://github.com/TanzaniaDevKit/tanzania-geo-docs/issues) | Documentation problem |
 | An idea or a feature request | The repository it concerns | Feature request |
 
 Security problems are not reported in a public issue. See the [Security policy](/project/security).

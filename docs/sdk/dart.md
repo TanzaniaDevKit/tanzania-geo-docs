@@ -8,12 +8,13 @@ description: The tanzania_geo package for Dart and Flutter. Tanzania's regions, 
 `tanzania_geo` gives Dart and Flutter programs Tanzania's regions, districts and wards through one class of static methods that return immutable records. The data is compiled into the package, so a Flutter app has it on first launch with no connection. The package has no dependencies and no Flutter dependency, so it also works in servers and command-line tools.
 
 ::: info Not on pub.dev yet
-Version 0.1.0 has not been released to pub.dev. `dart pub add tanzania_geo` will work once the package is released; until then, depend on a clone of its repository, as shown below.
+Version 0.1.0 has not been released to pub.dev. `dart pub add tanzania_geo` will work once the package is released; until then, depend on its [GitHub repository](https://github.com/TanzaniaDevKit/tanzania-geo-dart), as shown below.
 :::
 
 | | |
 |---|---|
 | Package | `tanzania_geo` (pub.dev, not yet released) |
+| Source | [tanzania-geo-dart](https://github.com/TanzaniaDevKit/tanzania-geo-dart) |
 | Version | 0.1.0, with dataset 0.1.0 and API contract 1.0.0 |
 | Dart | 3.0 and later (the Dart that shipped with Flutter 3.10) |
 | Dependencies | None |
@@ -24,13 +25,16 @@ Version 0.1.0 has not been released to pub.dev. `dart pub add tanzania_geo` will
 dart pub add tanzania_geo        # or: flutter pub add tanzania_geo — once published
 ```
 
-Until then, depend on a local checkout in `pubspec.yaml`:
+Until then, depend on the `main` branch on GitHub, in `pubspec.yaml`:
 
 ```yaml
 dependencies:
   tanzania_geo:
-    path: ../tanzania-geo-dart
+    git:
+      url: https://github.com/TanzaniaDevKit/tanzania-geo-dart.git
 ```
+
+[Installation](/guide/installation#using-a-local-checkout) shows how to depend on a local checkout instead.
 
 ## Quick start
 

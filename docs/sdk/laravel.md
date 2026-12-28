@@ -8,12 +8,13 @@ description: The tanzaniadevkit/laravel-geo package. A Geo facade, an injectable
 `tanzaniadevkit/laravel-geo` makes the [PHP SDK](/sdk/php) feel native in Laravel: a `Geo` facade, an injectable `GeoService`, a `LocationId` validation rule and an optional result cache. It contains no data of its own and needs no database, migrations or routes.
 
 ::: info Not on Packagist yet
-Version 0.1.0 has not been released to Packagist. `composer require tanzaniadevkit/laravel-geo` will work once both packages are released; until then, install both from clones of their repositories, as shown below.
+Version 0.1.0 has not been released to Packagist. `composer require tanzaniadevkit/laravel-geo` will work once both packages are released; until then, install both from their GitHub repositories, as shown below.
 :::
 
 | | |
 |---|---|
 | Package | `tanzaniadevkit/laravel-geo` (Packagist, not yet released) |
+| Source | [tanzania-geo-laravel](https://github.com/TanzaniaDevKit/tanzania-geo-laravel) |
 | Version | 0.1.0, requiring `tanzaniadevkit/tanzania-geo` ^0.1.0 (dataset 0.1.0, API contract 1.0.0) |
 | Laravel | 12 and 13. [Laravel 11 is not supported](#supported-versions) |
 | PHP | 8.2 and later, as the Laravel release allows |
@@ -24,26 +25,20 @@ Version 0.1.0 has not been released to Packagist. `composer require tanzaniadevk
 composer require tanzaniadevkit/laravel-geo        # once released
 ```
 
-Until then, install both packages from local folders with Composer path repositories. In your application's `composer.json`:
+Until then, install both packages from GitHub. In your application's `composer.json`:
 
 ```json
 "repositories": [
-    {
-        "type": "path",
-        "url": "../tanzania-geo-php",
-        "options": { "versions": { "tanzaniadevkit/tanzania-geo": "0.1.0" } }
-    },
-    {
-        "type": "path",
-        "url": "../tanzania-geo-laravel",
-        "options": { "versions": { "tanzaniadevkit/laravel-geo": "0.1.0" } }
-    }
+    { "type": "vcs", "url": "https://github.com/TanzaniaDevKit/tanzania-geo-php" },
+    { "type": "vcs", "url": "https://github.com/TanzaniaDevKit/tanzania-geo-laravel" }
 ]
 ```
 
 ```bash
-composer require tanzaniadevkit/laravel-geo:^0.1.0
+composer require "tanzaniadevkit/tanzania-geo:dev-main as 0.1.0" tanzaniadevkit/laravel-geo:dev-main
 ```
+
+`dev-main` is the `main` branch, because no release has been tagged; `as 0.1.0` lets the PHP package satisfy this package's `^0.1.0` requirement. [Installation](/guide/installation#using-a-local-checkout) shows how to install from local checkouts instead.
 
 There is nothing else to do. Laravel discovers the service provider and the `Geo` alias, and the configuration file is optional.
 

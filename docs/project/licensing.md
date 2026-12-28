@@ -13,11 +13,11 @@ TanzaniaGeo is a free, community-driven developer project created by Fikiri SM. 
 |---|---|
 | Dataset 0.1.0 | Draft. No release has been tagged; [open questions](/data/quality) are listed |
 | JavaScript, Python, PHP, Laravel and Dart SDKs, all 0.1.0 | Built and tested. Not yet on npm, PyPI, Packagist or pub.dev; they install from source |
-| This website | Built from the `tanzania-geo-docs` repository. No public address has been set up yet |
+| This website | Built from the [tanzania-geo-docs](https://github.com/TanzaniaDevKit/tanzania-geo-docs) repository. No public address has been set up yet |
 | Software licence | Not yet assigned. MIT is proposed |
 | Data licence | Not yet assigned |
 
-The install commands on this site are the ones the packages will use once they are on the registries. Until then, [Installation](/guide/installation) shows how to install each SDK from a clone of its repository.
+The install commands on this site are the ones the packages will use once they are on the registries. Until then, [Installation](/guide/installation) shows how to install each SDK from its GitHub repository.
 
 ## Software and data are separate
 

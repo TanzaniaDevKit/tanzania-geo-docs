@@ -3,7 +3,23 @@ import { defineConfig } from "vitepress";
 const description =
   "Access Tanzania's geographical data through simple, consistent APIs and offline-ready SDKs.";
 
+// Where the site is served from. A local build, the preview server and the
+// browser tests use the root of their own address, so both variables are unset
+// there. A build for a host such as GitHub Pages sets them:
+//
+//   DOCS_BASE      the path the site sits under, for example /tanzania-geo-docs/
+//   DOCS_SITE_URL  its full public address, which turns on the sitemap and the
+//                  canonical addresses
+//   DOCS_OUT_DIR   where to write the build, relative to docs/ (the default is
+//                  .vitepress/dist)
+const slashed = (value: string) => `/${value}/`.replace(/\/{2,}/g, "/");
+const base = slashed(process.env.DOCS_BASE ?? "/");
+const siteUrl = process.env.DOCS_SITE_URL ? process.env.DOCS_SITE_URL.replace(/\/*$/, "/") : null;
+const github = "https://github.com/TanzaniaDevKit";
+
 export default defineConfig({
+  base,
+  ...(process.env.DOCS_OUT_DIR ? { outDir: process.env.DOCS_OUT_DIR } : {}),
   lang: "en",
   title: "TanzaniaGeo",
   titleTemplate: ":title · TanzaniaGeo",
@@ -13,10 +29,21 @@ export default defineConfig({
   srcExclude: ["_generated/**"],
   appearance: true,
 
-  // No canonical address exists yet: the site has not been deployed. When it
-  // is, add `sitemap: { hostname }` here and the Open Graph `og:url` below.
+  // A sitemap and canonical addresses need the public address, so they are
+  // written only by a build that is given one.
+  ...(siteUrl ? { sitemap: { hostname: siteUrl } } : {}),
+  transformHead({ pageData }) {
+    if (!siteUrl || pageData.isNotFound) return [];
+    const path = pageData.relativePath.replace(/(^|\/)index\.md$/, "$1").replace(/\.md$/, "");
+    const address = new URL(path, siteUrl).href;
+    return [
+      ["link", { rel: "canonical", href: address }],
+      ["meta", { property: "og:url", content: address }],
+    ];
+  },
+
   head: [
-    ["link", { rel: "icon", type: "image/svg+xml", href: "/logo.svg" }],
+    ["link", { rel: "icon", type: "image/svg+xml", href: `${base}logo.svg` }],
     ["meta", { name: "theme-color", content: "#0b7a5e" }],
     ["meta", { property: "og:type", content: "website" }],
     ["meta", { property: "og:site_name", content: "TanzaniaGeo" }],
@@ -123,6 +150,12 @@ export default defineConfig({
 
     outline: { level: [2, 3], label: "On this page" },
     search: { provider: "local" },
+
+    socialLinks: [{ icon: "github", link: github, ariaLabel: "TanzaniaGeo on GitHub" }],
+    editLink: {
+      pattern: `${github}/tanzania-geo-docs/edit/main/docs/:path`,
+      text: "Edit this page on GitHub",
+    },
 
     footer: {
       message:

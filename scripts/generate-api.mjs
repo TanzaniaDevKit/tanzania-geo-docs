@@ -121,6 +121,7 @@ const page = `---
 title: API reference
 description: Every operation of the TanzaniaGeo API contract, with its parameters, return value, errors, an example and its signature in the JavaScript, Python, PHP, Laravel and Dart SDKs.
 outline: [2, 3]
+editLink: false
 ---
 
 <!--
@@ -213,7 +214,7 @@ ${GROUPS.map((group) => `## ${group.title}\n\n${group.intro ? `${group.intro}\n\
 | Shared test cases | ${cases.length} |
 | Operations | ${OPERATIONS.length} |
 
-The contract's own text and its shared test cases are kept with the canonical dataset, in \`docs/api-contract.md\` and \`fixtures/contract.json\` of the \`tanzania-geo-data\` repository. A change to any result is a new contract version, agreed there first and then implemented in every SDK.
+The contract's own text and its shared test cases are kept with the canonical dataset, in \`docs/api-contract.md\` and \`fixtures/contract.json\` of the [tanzania-geo-data](https://github.com/TanzaniaDevKit/tanzania-geo-data) repository. A change to any result is a new contract version, agreed there first and then implemented in every SDK.
 `;
 
 // ---- One method table per SDK, included by the SDK pages --------------------

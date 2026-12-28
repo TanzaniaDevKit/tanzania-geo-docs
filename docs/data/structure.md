@@ -5,7 +5,7 @@ description: The shape of the TanzaniaGeo canonical dataset. The Region, Distric
 
 # Dataset structure
 
-Every SDK embeds the same **canonical dataset**: one set of JSON files, maintained in the `tanzania-geo-data` repository. This page describes what is in it.
+Every SDK embeds the same **canonical dataset**: one set of JSON files, maintained in the [tanzania-geo-data](https://github.com/TanzaniaDevKit/tanzania-geo-data) repository. This page describes what is in it.
 
 | | |
 |---|---|
@@ -118,7 +118,7 @@ Each JSON file is an array with one record per line, sorted by `id`. `locations.
 **No SDK is a second source of truth.** Each one copies these files, verifies the checksums, and generates its embedded form from them. Each SDK's tests then rebuild the canonical files from the records the package returns and compare checksums again. This website does the same: the explorer reads the JavaScript SDK, and the site's checks confirm that what it serves is identical to the three files above.
 
 ::: info Where the files are
-The files are in the `tanzania-geo-data` repository, at the paths shown above. No dataset release has been tagged yet, so there is no versioned download. See [Licensing and status](/project/licensing).
+The files are in the [tanzania-geo-data](https://github.com/TanzaniaDevKit/tanzania-geo-data) repository, at the paths shown above. No dataset release has been tagged yet, so there is no versioned download. See [Licensing and status](/project/licensing).
 :::
 
 ## Versions

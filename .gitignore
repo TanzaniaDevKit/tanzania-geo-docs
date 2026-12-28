@@ -3,6 +3,7 @@ node_modules/
 
 # VitePress build output and cache
 docs/.vitepress/dist/
+docs/.vitepress/dist-pages/
 docs/.vitepress/cache/
 
 # Test output

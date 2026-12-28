@@ -4,6 +4,14 @@
   "private": true,
   "description": "Documentation website and data explorer for TanzaniaGeo.",
   "author": "Fikiri SM",
+  "homepage": "https://github.com/TanzaniaDevKit/tanzania-geo-docs#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TanzaniaDevKit/tanzania-geo-docs.git"
+  },
+  "bugs": {
+    "url": "https://github.com/TanzaniaDevKit/tanzania-geo-docs/issues"
+  },
   "license": "UNLICENSED",
   "type": "module",
   "engines": {
@@ -19,9 +27,12 @@
     "verify:api": "node scripts/generate-api.mjs --check",
     "verify:examples": "node scripts/verify-examples.mjs",
     "verify:links": "node scripts/verify-links.mjs",
+    "verify:repos": "node scripts/verify-repos.mjs",
+    "verify:pages": "node scripts/verify-pages.mjs",
+    "check:pages": "node scripts/check-pages.mjs",
     "test:unit": "node --test \"tests/unit/*.test.mjs\"",
     "test:e2e": "playwright test",
-    "check": "npm run verify:data && npm run verify:facts && npm run verify:api && npm run verify:examples && npm run test:unit && npm run build && npm run verify:links && npm run test:e2e"
+    "check": "npm run verify:data && npm run verify:facts && npm run verify:api && npm run verify:repos && npm run verify:examples && npm run test:unit && npm run build && npm run verify:links && npm run test:e2e"
   },
   "dependencies": {
     "tanzania-geo": "file:../tanzania-geo-js"

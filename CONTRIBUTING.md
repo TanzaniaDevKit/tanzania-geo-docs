@@ -11,7 +11,7 @@ explorer, and tests.
 | --- | --- |
 | Report a mistake on a page, or a problem with the explorer | Open an issue with the *Documentation problem* template |
 | Suggest a new page, recipe or feature | Open an issue with the *Feature request* template |
-| Report a wrong, missing or misplaced place name | Open a *Data correction* issue in the `tanzania-geo-data` repository |
+| Report a wrong, missing or misplaced place name | Open a *Data correction* issue in [tanzania-geo-data](https://github.com/TanzaniaDevKit/tanzania-geo-data) |
 | Report a bug in an SDK | Open an issue in that SDK's repository |
 | Fix or add something yourself | Open a pull request; the rules below say what it needs |
 | Report a security problem | Follow [SECURITY.md](SECURITY.md); do not open a public issue |

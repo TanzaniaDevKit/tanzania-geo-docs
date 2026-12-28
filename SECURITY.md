@@ -16,7 +16,7 @@ Worth reporting:
 - A credential committed by mistake.
 
 A wrong place name is a data issue, not a security issue. It belongs to the
-`tanzania-geo-data` repository.
+[tanzania-geo-data](https://github.com/TanzaniaDevKit/tanzania-geo-data) repository.
 
 ## Reporting
 

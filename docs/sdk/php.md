@@ -10,12 +10,13 @@ description: The tanzaniadevkit/tanzania-geo package for PHP. Tanzania's regions
 Using Laravel? The [Laravel integration](/sdk/laravel) wraps this package with a facade, a validation rule and an optional cache.
 
 ::: info Not on Packagist yet
-Version 0.1.0 has not been released to Packagist. `composer require tanzaniadevkit/tanzania-geo` will work once the package is released; until then, install it from a clone of its repository, as shown below.
+Version 0.1.0 has not been released to Packagist. `composer require tanzaniadevkit/tanzania-geo` will work once the package is released; until then, install it from its [GitHub repository](https://github.com/TanzaniaDevKit/tanzania-geo-php), as shown below.
 :::
 
 | | |
 |---|---|
 | Package | `tanzaniadevkit/tanzania-geo` (Packagist, not yet released) |
+| Source | [tanzania-geo-php](https://github.com/TanzaniaDevKit/tanzania-geo-php) |
 | Version | 0.1.0, with dataset 0.1.0 and API contract 1.0.0 |
 | PHP | 8.2 and later |
 | Extensions | None. `mbstring` and `intl` are not needed |
@@ -27,23 +28,19 @@ Version 0.1.0 has not been released to Packagist. `composer require tanzaniadevk
 composer require tanzaniadevkit/tanzania-geo        # once released
 ```
 
-Until then, add a path repository to your application's `composer.json`:
+Until then, tell Composer where the repository is, in your application's `composer.json`:
 
 ```json
 "repositories": [
-    {
-        "type": "path",
-        "url": "../tanzania-geo-php",
-        "options": { "versions": { "tanzaniadevkit/tanzania-geo": "0.1.0" } }
-    }
+    { "type": "vcs", "url": "https://github.com/TanzaniaDevKit/tanzania-geo-php" }
 ]
 ```
 
 ```bash
-composer require tanzaniadevkit/tanzania-geo:^0.1.0
+composer require tanzaniadevkit/tanzania-geo:dev-main
 ```
 
-The `versions` option is needed because the folder is not a tagged Git repository, so Composer cannot work out a version on its own.
+`dev-main` is the `main` branch, because no release has been tagged. [Installation](/guide/installation#using-a-local-checkout) shows how to install from a local checkout instead.
 
 ## Quick start
 

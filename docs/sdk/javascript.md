@@ -8,12 +8,13 @@ description: The tanzania-geo package for JavaScript and TypeScript. Tanzania's 
 `tanzania-geo` gives JavaScript and TypeScript programs Tanzania's regions, districts and wards as plain functions. The data is inside the package, so it works in Node.js and in the browser with no network and no dependencies.
 
 ::: info Not on npm yet
-Version 0.1.0 has not been released to npm. `npm install tanzania-geo` will work once the package is released; until then, install it from a clone of its repository, as shown below.
+Version 0.1.0 has not been released to npm. `npm install tanzania-geo` will work once the package is released; until then, install it from its [GitHub repository](https://github.com/TanzaniaDevKit/tanzania-geo-js), as shown below.
 :::
 
 | | |
 |---|---|
 | Package | `tanzania-geo` (npm, not yet released) |
+| Source | [tanzania-geo-js](https://github.com/TanzaniaDevKit/tanzania-geo-js) |
 | Version | 0.1.0, with dataset 0.1.0 and API contract 1.0.0 |
 | Module systems | ESM (`import`) and CommonJS (`require`) |
 | Types | TypeScript declarations included |
@@ -25,9 +26,10 @@ Version 0.1.0 has not been released to npm. `npm install tanzania-geo` will work
 npm install tanzania-geo        # once released
 ```
 
-Until then, build a checkout and install it from its folder:
+Until then, clone the [repository](https://github.com/TanzaniaDevKit/tanzania-geo-js), build it once, and install it from its folder:
 
 ```bash
+git clone https://github.com/TanzaniaDevKit/tanzania-geo-js.git
 cd tanzania-geo-js && npm install && npm run build
 cd ../your-app && npm install ../tanzania-geo-js
 ```
@@ -113,7 +115,7 @@ Data is decoded on first use, per level: about 8 ms for all 4,265 records. After
 | | |
 |---|---|
 | Language level | ES2021 |
-| Node.js | 18 and later declared. Tested on 26. The prepared CI workflow runs 22, 24 and 26, and has never been run. |
+| Node.js | 18 and later declared. Tested on 22, 24 and 26, which the repository's CI workflow runs on every change. |
 | Browsers | Any that support ES2021. The package itself was tested by running the bundle in a context with no Node.js or browser globals. This site runs it in the browser: the [data explorer](/explorer) is built on it and is tested in Chrome. |
 | TypeScript | Types resolve under `node10`, `node16` and `bundler` module resolution. |
 

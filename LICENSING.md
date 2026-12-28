@@ -29,7 +29,9 @@ software applications.
 The specific publications are not itemised, the terms under which their content
 may be redistributed have not been verified, and no data licence has been
 chosen. The project does not claim unrestricted redistribution rights. These
-questions are tracked in `LICENSING.md` in the `tanzania-geo-data` repository
+questions are tracked in
+[`LICENSING.md`](https://github.com/TanzaniaDevKit/tanzania-geo-data/blob/main/LICENSING.md)
+in the `tanzania-geo-data` repository
 and summarised on the site's "Licensing and status" page, and they should be
 settled before the site is deployed.
 

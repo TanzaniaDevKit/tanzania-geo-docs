@@ -96,6 +96,20 @@ TanzaniaGeo is an independent community project. Be clear about its limits befor
 - **It holds names and their hierarchy only.** There are no coordinates, boundaries, official codes, postcodes, populations, villages or streets.
 - **It is at version 0.1.0.** The dataset is a draft with [open questions](/data/quality), and the SDKs install from source until their first registry releases. See [Licensing and status](/project/licensing).
 
+## The repositories {#repositories}
+
+TanzaniaGeo is seven repositories in the [TanzaniaDevKit](https://github.com/TanzaniaDevKit) organization on GitHub.
+
+| Repository | What it is |
+|---|---|
+| [tanzania-geo-data](https://github.com/TanzaniaDevKit/tanzania-geo-data) | The canonical dataset, the API contract and the checks that every SDK agrees |
+| [tanzania-geo-js](https://github.com/TanzaniaDevKit/tanzania-geo-js) | The [JavaScript and TypeScript SDK](/sdk/javascript) |
+| [tanzania-geo-python](https://github.com/TanzaniaDevKit/tanzania-geo-python) | The [Python SDK](/sdk/python) |
+| [tanzania-geo-php](https://github.com/TanzaniaDevKit/tanzania-geo-php) | The [PHP SDK](/sdk/php) |
+| [tanzania-geo-laravel](https://github.com/TanzaniaDevKit/tanzania-geo-laravel) | The [Laravel integration](/sdk/laravel) |
+| [tanzania-geo-dart](https://github.com/TanzaniaDevKit/tanzania-geo-dart) | The [Dart and Flutter SDK](/sdk/dart) |
+| [tanzania-geo-docs](https://github.com/TanzaniaDevKit/tanzania-geo-docs) | This website and the data explorer |
+
 ## Where to go next
 
 - [Explore the data](/explorer) to see what is in the dataset.

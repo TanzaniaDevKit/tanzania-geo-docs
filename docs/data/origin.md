@@ -27,7 +27,7 @@ TanzaniaGeo is an independent community project. **NBS does not endorse, own, ma
 
 Until the publications are listed, a reader cannot trace a given record to a page of a given book. Listing them is the first item on the [Roadmap](/project/roadmap).
 
-The same statement is recorded in the dataset's own metadata (`sources.json` and `dataset.json` in the `tanzania-geo-data` repository), which every SDK embeds and verifies by checksum.
+The same statement is recorded in the dataset's own metadata (`sources.json` and `dataset.json` in the [tanzania-geo-data](https://github.com/TanzaniaDevKit/tanzania-geo-data) repository), which every SDK embeds and verifies by checksum.
 
 ## From source file to dataset
 

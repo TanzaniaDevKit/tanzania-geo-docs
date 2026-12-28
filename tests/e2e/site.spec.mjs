@@ -108,7 +108,10 @@ test.describe("landing page", () => {
       expect(text).toContain(command);
     }
     expect(text).toMatch(/not yet released/i);
-    expect(text).toContain("until the first releases, each SDK installs from a clone of its repository");
+    expect(text).toContain("until the first releases, each SDK installs from its GitHub repository");
+    for (const name of ["js", "python", "php", "laravel", "dart"]) {
+      await expect(page.locator(`.tg-sdk a[href="https://github.com/TanzaniaDevKit/tanzania-geo-${name}"]`)).toHaveText("Source on GitHub");
+    }
     for (const link of ["/sdk/javascript", "/sdk/python", "/sdk/php", "/sdk/laravel", "/sdk/dart"]) {
       await expect(page.locator(`main a[href="${link}"]`).first()).toBeVisible();
     }

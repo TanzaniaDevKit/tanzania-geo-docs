@@ -25,7 +25,7 @@ No. TanzaniaGeo is an independent community project. The dataset was compiled by
 
 ### Can I install it today?
 
-Yes, from source. The packages are not on npm, PyPI, Packagist or pub.dev yet, so each SDK installs from a clone of its repository; [Installation](/guide/installation) shows how. The registry install commands on this site are the ones the packages will use once released.
+Yes, from source. The packages are not on npm, PyPI, Packagist or pub.dev yet, so each SDK installs from its GitHub repository; [Installation](/guide/installation) shows how. The registry install commands on this site are the ones the packages will use once released.
 
 ### Can I use it in production?
 
@@ -75,7 +75,7 @@ Its five regions are, with 11 districts and 112 wards. Whether those entries are
 
 ### I found a mistake. How do I report it?
 
-Open a *Data correction* issue in the `tanzania-geo-data` repository. Corrections are made in the canonical dataset and need a public document as evidence. See [Contributing](/project/contributing#reporting-a-data-problem) and [Support](/project/support#report-an-issue).
+Open a *Data correction* issue in the [tanzania-geo-data](https://github.com/TanzaniaDevKit/tanzania-geo-data) repository. Corrections are made in the canonical dataset and need a public document as evidence. See [Contributing](/project/contributing#reporting-a-data-problem) and [Support](/project/support#report-an-issue).
 
 ### How can I contribute?
 

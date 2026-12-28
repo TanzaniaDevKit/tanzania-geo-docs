@@ -14,6 +14,19 @@ export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..")
  */
 export const SDK_DIR = resolve(process.env.TANZANIA_GEO_SDK_DIR ?? join(ROOT, ".."));
 
+/**
+ * The path the built site is served under. "/" for a local build; a
+ * build for a host such as GitHub Pages sets DOCS_BASE, for example to
+ * /tanzania-geo-docs/.
+ */
+export const BASE = `/${process.env.DOCS_BASE ?? "/"}/`.replace(/\/{2,}/g, "/");
+
+/** The public address of the site, when the build was given one. */
+export const SITE_URL = process.env.DOCS_SITE_URL ? process.env.DOCS_SITE_URL.replace(/\/*$/, "/") : null;
+
+/** The built site: docs/.vitepress/dist unless DOCS_OUT_DIR names another folder. */
+export const DIST = resolve(ROOT, "docs", process.env.DOCS_OUT_DIR ?? ".vitepress/dist");
+
 export const REPOS = {
   data: join(SDK_DIR, "tanzania-geo-data"),
   javascript: join(SDK_DIR, "tanzania-geo-js"),
@@ -52,7 +65,9 @@ export function available(command) {
 export function walk(folder, keep = () => true, prefix = "") {
   const found = [];
   for (const name of readdirSync(folder).sort()) {
-    if (name === "node_modules" || name === ".dart_tool" || name === "build" || name === "dist" || name === "cache") continue;
+    // Dependencies, caches and build output, including the GitHub Pages build
+    // that scripts/check-pages.mjs writes to docs/.vitepress/dist-pages.
+    if (name === "node_modules" || name === ".dart_tool" || name === "build" || name === "dist" || name === "dist-pages" || name === "cache") continue;
     const path = join(folder, name);
     const relative = prefix ? `${prefix}/${name}` : name;
     if (statSync(path).isDirectory()) found.push(...walk(path, keep, relative));

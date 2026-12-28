@@ -4,7 +4,7 @@ labels: [documentation]
 body:
   - type: markdown
     attributes:
-      value: A wrong, missing or misplaced place name is a data problem. Please report it to the tanzania-geo-data repository instead. A bug in an SDK belongs in that SDK's repository.
+      value: A wrong, missing or misplaced place name is a data problem. Please report it to the tanzania-geo-data repository instead (https://github.com/TanzaniaDevKit/tanzania-geo-data). A bug in an SDK belongs in that SDK's repository.
   - type: input
     id: page
     attributes:

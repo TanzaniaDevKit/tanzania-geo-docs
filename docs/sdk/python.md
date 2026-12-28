@@ -8,12 +8,13 @@ description: The tanzania-geo package for Python. Tanzania's regions, districts 
 `tanzania-geo` gives Python programs Tanzania's regions, districts and wards as module-level functions that return immutable, typed records. The data is inside the package: no network, no database and no dependencies.
 
 ::: info Not on PyPI yet
-Version 0.1.0 has not been released to PyPI. `pip install tanzania-geo` will work once the package is released; until then, install it from a clone of its repository, as shown below.
+Version 0.1.0 has not been released to PyPI. `pip install tanzania-geo` will work once the package is released; until then, install it from its [GitHub repository](https://github.com/TanzaniaDevKit/tanzania-geo-python), as shown below.
 :::
 
 | | |
 |---|---|
 | Package | `tanzania-geo` (PyPI, not yet released); import name `tanzania_geo` |
+| Source | [tanzania-geo-python](https://github.com/TanzaniaDevKit/tanzania-geo-python) |
 | Version | 0.1.0, with dataset 0.1.0 and API contract 1.0.0 |
 | Python | 3.10 and later |
 | Types | Ships `py.typed`; checked with mypy in strict mode |
@@ -25,11 +26,13 @@ Version 0.1.0 has not been released to PyPI. `pip install tanzania-geo` will wor
 pip install tanzania-geo        # once released
 ```
 
-Until then, install from a checkout:
+Until then, install the `main` branch from GitHub:
 
 ```bash
-pip install ../tanzania-geo-python
+pip install "git+https://github.com/TanzaniaDevKit/tanzania-geo-python.git"
 ```
+
+[Installation](/guide/installation#using-a-local-checkout) shows how to install from a local checkout instead.
 
 ## Quick start
 

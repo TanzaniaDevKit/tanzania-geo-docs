@@ -7,17 +7,21 @@
 // link names an anchor, that the target page has an element with that id. It
 // also checks that every page can be reached from the home page. External
 // links are listed, not fetched: the checks run without a network.
+//
+// A site built for a base path (DOCS_BASE) must be
+// checked with the same DOCS_BASE: every internal link then has to start with
+// it, because a link outside it leaves the site.
 
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { ROOT, Report } from "./lib/common.mjs";
+import { BASE, DIST, ROOT, Report } from "./lib/common.mjs";
 import { readdirSync, statSync } from "node:fs";
 
-const dist = join(ROOT, "docs", ".vitepress", "dist");
+const dist = DIST;
 const report = new Report("Links");
 
 if (!existsSync(join(dist, "index.html"))) {
-  report.check(false, "the site has been built", "docs/.vitepress/dist/index.html not found. Run: npm run build");
+  report.check(false, "the site has been built", `${join(dist, "index.html")} not found. Run: npm run build`);
   report.finish();
 }
 
@@ -48,7 +52,8 @@ for (const file of htmlFiles(dist)) {
 
 /** The built file a site path refers to, or null. */
 function resolve(path) {
-  const clean = decodeURIComponent(path).replace(/^\//, "");
+  if (!path.startsWith(BASE)) return null;
+  const clean = decodeURIComponent(path.slice(BASE.length));
   for (const candidate of [clean, `${clean}.html`, join(clean, "index.html"), clean === "" ? "index.html" : null]) {
     if (candidate && existsSync(join(dist, candidate)) && statSync(join(dist, candidate)).isFile()) return candidate.replaceAll("\\", "/");
   }
@@ -64,7 +69,7 @@ let anchors = 0;
 let resources = 0;
 
 for (const [file, page] of pages) {
-  const from = `/${file}`;
+  const from = `${BASE}${file}`;
   edges.set(file, new Set());
   for (const href of page.links) {
     if (/^(https?:|mailto:|tel:)/.test(href)) {
@@ -86,7 +91,7 @@ for (const [file, page] of pages) {
     if (url.hash.length > 1 && target.endsWith(".html")) {
       anchors += 1;
       const id = decodeURIComponent(url.hash.slice(1));
-      if (!pages.get(target).ids.has(id)) brokenAnchors.push(`${from}: ${href} (no element with id "${id}" in /${target})`);
+      if (!pages.get(target).ids.has(id)) brokenAnchors.push(`${from}: ${href} (no element with id "${id}" in ${BASE}${target})`);
     }
   }
   for (const href of page.resources) {
@@ -96,6 +101,7 @@ for (const [file, page] of pages) {
   }
 }
 
+if (BASE !== "/") console.log(`  note  checked for the base path ${BASE}`);
 report.check(broken.length === 0, `${internal} internal links and ${resources} resource references in ${pages.size} pages resolve to a built file`, broken.slice(0, 20).join("; "));
 report.check(brokenAnchors.length === 0, `${anchors} links to an anchor find an element with that id`, brokenAnchors.slice(0, 20).join("; "));
 

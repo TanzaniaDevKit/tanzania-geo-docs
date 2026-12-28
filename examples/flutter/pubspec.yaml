@@ -12,7 +12,9 @@ dependencies:
   # Flutter 3.50 ships Material as its own package. On earlier versions, import
   # package:flutter/material.dart instead and drop this dependency.
   material_ui: ^1.1.0
-  # Until the package is published, it is used from a local checkout.
+  # Used from a local checkout, so the example is checked against the SDK
+  # beside this repository. An application would depend on the GitHub
+  # repository until the package is on pub.dev; see docs/guide/installation.md.
   tanzania_geo:
     path: ../../../tanzania-geo-dart
 
