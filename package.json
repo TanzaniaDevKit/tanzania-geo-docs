@@ -19,7 +19,7 @@
     "verify:api": "node scripts/generate-api.mjs --check",
     "verify:examples": "node scripts/verify-examples.mjs",
     "verify:links": "node scripts/verify-links.mjs",
-    "test:unit": "node --test tests/unit/",
+    "test:unit": "node --test \"tests/unit/*.test.mjs\"",
     "test:e2e": "playwright test",
     "check": "npm run verify:data && npm run verify:facts && npm run verify:api && npm run verify:examples && npm run test:unit && npm run build && npm run verify:links && npm run test:e2e"
   },
