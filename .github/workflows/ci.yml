@@ -1,0 +1,68 @@
+name: CI
+
+# Builds the site and runs the checks that need only the canonical dataset and
+# the JavaScript SDK, which are checked out beside this repository. The checks
+# that need every SDK's toolchain (verify:api, verify:examples) and the browser
+# tests (test:e2e) are run locally with `npm run check`; see README.md.
+#
+# This workflow deploys nothing.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tanzania-geo-docs
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/tanzania-geo-data
+          path: tanzania-geo-data
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/tanzania-geo-js
+          path: tanzania-geo-js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build the JavaScript SDK the site is built on
+        working-directory: tanzania-geo-js
+        run: |
+          npm ci
+          npm run build
+      - name: Install
+        working-directory: tanzania-geo-docs
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+        run: npm ci
+      - name: The site serves the canonical dataset, by checksum
+        working-directory: tanzania-geo-docs
+        run: npm run verify:data
+      - name: Every figure quoted in a page matches the dataset
+        working-directory: tanzania-geo-docs
+        run: npm run verify:facts
+      - name: Explorer logic
+        working-directory: tanzania-geo-docs
+        run: npm run test:unit
+      - name: Build
+        working-directory: tanzania-geo-docs
+        run: npm run build
+      - name: Internal links and anchors
+        working-directory: tanzania-geo-docs
+        run: npm run verify:links
+      - name: Audit dependencies
+        working-directory: tanzania-geo-docs
+        run: npm audit --audit-level=moderate

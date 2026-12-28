@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest a new page, recipe, example or explorer feature
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do
+      description: The task or question the documentation did not help with, in a sentence or two.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like
+    validations:
+      required: true

@@ -1,0 +1,35 @@
+{
+  "name": "tanzania-geo-docs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Documentation website and data explorer for TanzaniaGeo.",
+  "author": "Fikiri SM",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs --port 4173",
+    "api": "node scripts/generate-api.mjs",
+    "verify:data": "node scripts/verify-data.mjs",
+    "verify:facts": "node scripts/verify-facts.mjs",
+    "verify:api": "node scripts/generate-api.mjs --check",
+    "verify:examples": "node scripts/verify-examples.mjs",
+    "verify:links": "node scripts/verify-links.mjs",
+    "test:unit": "node --test tests/unit/",
+    "test:e2e": "playwright test",
+    "check": "npm run verify:data && npm run verify:facts && npm run verify:api && npm run verify:examples && npm run test:unit && npm run build && npm run verify:links && npm run test:e2e"
+  },
+  "dependencies": {
+    "tanzania-geo": "file:../tanzania-geo-js"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "vitepress": "2.0.0-alpha.21",
+    "vue": "3.5.48"
+  }
+}

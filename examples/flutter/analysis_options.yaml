@@ -1,0 +1,6 @@
+analyzer:
+  errors:
+    # The form is written for the Flutter version it was tested with.
+    deprecated_member_use: warning
+  exclude:
+    - build/**

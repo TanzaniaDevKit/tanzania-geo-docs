@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# VitePress build output and cache
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+
+# Test output
+test-results/
+playwright-report/
+
+# The Flutter example's generated files
+examples/flutter/.dart_tool/
+examples/flutter/build/
+examples/flutter/.flutter-plugins-dependencies
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
+
+# Never commit credentials
+.env
+.env.*

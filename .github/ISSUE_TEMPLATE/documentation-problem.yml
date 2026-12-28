@@ -1,0 +1,29 @@
+name: Documentation problem
+description: A page is wrong or unclear, a code sample fails, or the data explorer misbehaves
+labels: [documentation]
+body:
+  - type: markdown
+    attributes:
+      value: A wrong, missing or misplaced place name is a data problem. Please report it to the tanzania-geo-data repository instead. A bug in an SDK belongs in that SDK's repository.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The page address or its title. For the explorer, include the full address, which records what was selected.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      description: Quote the sentence or sample, or describe what you did and what happened.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What it should say or do
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and device (for explorer or layout problems)
