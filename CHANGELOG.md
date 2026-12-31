@@ -4,7 +4,7 @@ The site documents dataset 0.1.0, API contract 1.0.0 and the five SDKs at
 0.1.0. It has its own version because it can change without any of them
 changing.
 
-## [0.1.0] - not yet deployed
+## [0.1.0] - deployed 2026-12-31
 
 ### Added
 
@@ -42,3 +42,4 @@ changing.
 - The website's software and text are released under the MIT License
   (`LICENSE`). The licence does not cover the geographical dataset, and the data
   explorer now carries the dataset's source attribution and licence status.
+- First deployment to GitHub Pages, at <https://tanzaniadevkit.github.io/tanzania-geo-docs/>.

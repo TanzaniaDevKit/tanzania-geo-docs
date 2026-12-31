@@ -18,9 +18,9 @@ This repository contains:
   wards, running entirely in the browser on the JavaScript SDK.
 - Every code sample as a piece of a program that is run against the real SDKs.
 
-> **Status: 0.1.0.** The site builds and passes its checks. It has no public
-> address yet, and the SDKs it documents install from source until their first
-> registry releases.
+> **Status: 0.1.0.** The site is live at <https://tanzaniadevkit.github.io/tanzania-geo-docs/>.
+> The SDKs it documents install from source until their first registry
+> releases.
 
 The TanzaniaGeo geographical dataset was compiled by consulting geographical
 information published in National Bureau of Statistics (NBS) books and
@@ -174,6 +174,9 @@ no known vulnerabilities. The cost is depending on an alpha, which is why the
 version is pinned exactly. Move to the stable 2.0 when it is released.
 
 ## Deployment
+
+The site is live at <https://tanzaniadevkit.github.io/tanzania-geo-docs/>, first deployed on
+2026-12-31.
 
 `.github/workflows/deploy.yml` builds the site and deploys it to GitHub Pages.
 It runs when `main` changes and can be started by hand. It deploys only from
