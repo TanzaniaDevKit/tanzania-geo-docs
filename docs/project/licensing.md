@@ -13,7 +13,7 @@ TanzaniaGeo is a free, community-driven developer project created by Fikiri SM. 
 |---|---|
 | Dataset 0.1.0 | Draft. No release has been tagged; [open questions](/data/quality) are listed |
 | JavaScript, Python, PHP, Laravel and Dart SDKs, all 0.1.0 | Built and tested. Not yet on npm, PyPI, Packagist or pub.dev; they install from source |
-| This website | Built from the [tanzania-geo-docs](https://github.com/TanzaniaDevKit/tanzania-geo-docs) repository. No public address has been set up yet |
+| This website | Built from the [tanzania-geo-docs](https://github.com/TanzaniaDevKit/tanzania-geo-docs) repository and deployed from its `main` branch, after the site's checks pass |
 | Software licence | MIT |
 | Data licence | Not assigned. The MIT licence does not cover the dataset |
 
@@ -65,7 +65,7 @@ Each repository contains a guard that makes an accidental release fail. They are
 | PHP SDK | The package is not registered on Packagist, and `composer release:check` refuses while the licence of the bundled dataset is unresolved |
 | Laravel package | As the PHP SDK; it also requires the PHP package to be released first |
 | Dart SDK | `publish_to: none` makes `dart pub publish` refuse, and the release check refuses while the licence of the bundled dataset is unresolved |
-| This website | There is no deployment workflow and no configured public address |
+| This website | It is deployed only by a workflow that runs from the `main` branch, after the site's checks pass. The workflow publishes no package |
 
 ## Using TanzaniaGeo today
 

@@ -31,4 +31,6 @@ reporting). The report is visible only to the maintainers.
 - The `tanzania-geo` package is installed from the sibling repository, and
   `npm run verify:data` checks it against that repository's build and against
   the canonical dataset's SHA-256 checksums.
-- No deployment workflow exists and no deployment credential has been created.
+- The deployment workflow (`.github/workflows/deploy.yml`) stores no credential:
+  GitHub Pages accepts the workflow's own short-lived token. No deployment
+  credential has been created.

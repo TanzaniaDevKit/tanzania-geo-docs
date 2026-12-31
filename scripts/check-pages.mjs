@@ -1,5 +1,5 @@
-// Builds the site for a base path and checks it as a static host would serve
-// it. The site is not deployed; this shows that it could be.
+// Builds the site as the deployment workflow does and checks it as a static
+// host would serve it.
 //
 //     npm run check:pages               build, links, static hosting, browser
 //     npm run check:pages -- --no-browser

@@ -5,7 +5,7 @@ const description =
 
 // Where the site is served from. A local build, the preview server and the
 // browser tests use the root of their own address, so both variables are unset
-// there. A build for a host such as GitHub Pages sets them:
+// there. The deployment workflow sets them from GitHub Pages:
 //
 //   DOCS_BASE      the path the site sits under, for example /tanzania-geo-docs/
 //   DOCS_SITE_URL  its full public address, which turns on the sitemap and the

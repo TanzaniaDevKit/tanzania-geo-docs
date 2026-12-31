@@ -39,8 +39,11 @@ chosen. The project does not claim unrestricted redistribution rights. These
 questions are tracked in
 [`LICENSING.md`](https://github.com/TanzaniaDevKit/tanzania-geo-data/blob/main/LICENSING.md)
 in the `tanzania-geo-data` repository
-and summarised on the site's "Licensing and status" page, and they should be
-settled before the site is deployed.
+and summarised on the site's "Licensing and status" page. They are not settled.
+The project's creator has decided to deploy the site as documentation of a
+draft dataset, on the condition that no licence is claimed for the data:
+deploying the site does not assign one, and the site says so wherever it shows
+the data.
 
 Nothing here should be read as a claim that the data is official, or that NBS
 or any other body endorses, owns, maintains or sponsors TanzaniaGeo.

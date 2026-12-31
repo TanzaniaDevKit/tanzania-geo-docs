@@ -92,7 +92,8 @@ The CI workflow (`.github/workflows/ci.yml`) runs the checks that need only
 the dataset and the JavaScript SDK: `verify:data`, `verify:facts`, `test:unit`,
 the build and `verify:links`. `verify:api`, `verify:repos`, `verify:examples` and `test:e2e`
 need every SDK, its toolchain or a browser, and are run locally with
-`npm run check`.
+`npm run check`. The deployment workflow runs the same checks as CI, and
+`verify:pages`, on the build it deploys; see [Deployment](#deployment).
 
 ## How it is put together
 
@@ -123,6 +124,7 @@ tests/
   pages/                      Playwright, against the GitHub Pages build
 .github/workflows/
   ci.yml                      the checks, on every push and pull request
+  deploy.yml                  the checks, then GitHub Pages, from main only
 ```
 
 ### One source of truth
@@ -173,16 +175,16 @@ version is pinned exactly. Move to the stable 2.0 when it is released.
 
 ## Deployment
 
-The site is not deployed and has no configured public address. There is no
-deployment workflow in this repository, and GitHub Pages is not enabled for it.
-Building it (`npm run build`) produces a static site in `docs/.vitepress/dist`
-that any static host can serve. Read [LICENSING.md](LICENSING.md) before
-deploying: the built site contains the dataset.
+`.github/workflows/deploy.yml` builds the site and deploys it to GitHub Pages.
+It runs when `main` changes and can be started by hand. It deploys only from
+`main` of this repository, and only after the checks that CI runs, and
+`verify:pages`, have passed on the build it is about to deploy. It uses no
+secret and publishes no package.
 
-What is prepared is the build. A host such as GitHub Pages serves a project
-site under a path, not at the root; for this repository that path would be
-`/tanzania-geo-docs/`. Three environment variables tell the build where the
-site will live:
+GitHub Pages serves a project site under a path, not at the root. For this
+repository the address is `https://tanzaniadevkit.github.io/tanzania-geo-docs/`
+and the path is `/tanzania-geo-docs/`. The workflow reads both from the
+repository's Pages settings and passes them to the build:
 
 | Variable | Meaning | Unset |
 | --- | --- | --- |
@@ -191,9 +193,12 @@ site will live:
 | `DOCS_OUT_DIR` | Where the build is written, relative to `docs/` | `.vitepress/dist` |
 
 A local build sets none of them, so `npm run dev`, `npm run build` and the
-browser tests work at the root. `npm run check:pages` makes a build for the
-base path `/tanzania-geo-docs/` and checks it: every page by its own address,
-with and without a refresh, on a server that rewrites nothing.
+browser tests work at the root. `npm run check:pages` makes the GitHub Pages
+build locally and checks it: every page by its own address, with and without a
+refresh, on a server that rewrites nothing.
+
+The built site contains the dataset, which the MIT License does not cover; see
+[LICENSING.md](LICENSING.md).
 
 ## Contributing
 
