@@ -29,15 +29,15 @@ Yes, from source. The packages are not on npm, PyPI, Packagist or pub.dev yet, s
 
 ### Can I use it in production?
 
-Build and test against it freely, and weigh three things before shipping: the software and data licences have not been assigned yet, the dataset is a draft that has not been checked record by record against a current official list, and identifiers may still change before dataset 1.0.0. See [Licensing and status](/project/licensing).
+Build and test against it freely, and weigh three things before shipping: the software is MIT licensed, but the dataset has no licence assigned yet, the dataset is a draft that has not been checked record by record against a current official list, and identifiers may still change before dataset 1.0.0. See [Licensing and status](/project/licensing).
 
 ### What licence is it under?
 
-The project is free, and its licences are still to be assigned. MIT is proposed for the software. For the data, the redistribution terms of the source publications have not been verified yet, so no data licence has been chosen. The two are separate questions. See [Licensing and status](/project/licensing).
+The software is released under the MIT License, copyright (c) 2026 Fikiri SM. The MIT licence does not cover the geographical dataset. For the data, the redistribution terms of the source publications have not been verified yet, so no data licence has been chosen. The two are separate questions. See [Licensing and status](/project/licensing).
 
 ### When will it be released?
 
-There is no date for the registry releases. They follow recording the source publications and settling the licensing. See the [Roadmap](/project/roadmap).
+There is no date for the registry releases. They follow recording the source publications and settling the licensing of the data. See the [Roadmap](/project/roadmap).
 
 ## About the data
 

@@ -16,12 +16,11 @@ This roadmap is a list of intentions, in order. **No dates are promised.** For w
 - This documentation site and data explorer.
 - The dataset's provenance recorded in its metadata and carried by every SDK.
 
-## 1. Settle the source details and licensing
+## 1. Settle the source details and the data licence
 
 - Record the specific NBS publications consulted, with editions and dates.
 - Establish the redistribution terms that apply and any required attribution.
-- Choose and state a data licence consistent with those terms.
-- Assign a software licence. MIT is proposed.
+- Choose and state a data licence consistent with those terms. The software licence is settled: it is MIT.
 
 ## 2. Review the data
 

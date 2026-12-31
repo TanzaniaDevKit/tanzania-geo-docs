@@ -1,24 +1,31 @@
 # Licensing
 
-TanzaniaGeo is a free, community-driven project. **No licence has been assigned
-to this repository yet.** `package.json` says `UNLICENSED` and
-`"private": true` until one is; those are npm's markers for "no licence
-assigned" and "not for the registry", nothing more.
+TanzaniaGeo is a free, community-driven project. Three things are involved
+here, and they are separate.
 
-Three things are involved, and they are separate.
+| | Status |
+|---|---|
+| The website's software and text | **MIT License.** Copyright (c) 2026 Fikiri SM. See [LICENSE](LICENSE) |
+| The geographical dataset | **No license assigned.** Not covered by the MIT License. This repository holds no data files, but the built site contains the dataset |
+| Third-party software | Each under its own licence |
+
+`package.json` says `"private": true` because this is a website, not a package
+for the npm registry.
 
 ## The website's software and text
 
-Written for the TanzaniaGeo project. MIT is proposed for the software, as for
-the SDKs. It has not been assigned yet; the choice is the project creator's to
-make. The licence for the documentation text is likewise undecided.
+The theme, the components, the explorer, the scripts, the tests, the example
+programs and the documentation text were written for the TanzaniaGeo project.
+They are released under the MIT License; the full text is in
+[LICENSE](LICENSE).
 
 ## The geographical data
 
 This repository contains no data files. The built site does contain the
 dataset, because the explorer bundles the `tanzania-geo` JavaScript package,
 which embeds it. Deploying the site therefore distributes the dataset, exactly
-as publishing an SDK does.
+as publishing an SDK does. **The MIT License does not cover the dataset**,
+in this repository's build or anywhere else.
 
 The TanzaniaGeo geographical dataset was compiled by consulting geographical
 information published in National Bureau of Statistics (NBS) books and

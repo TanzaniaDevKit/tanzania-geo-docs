@@ -38,3 +38,6 @@ changing.
   `npm run check:pages`, which builds the site for its base path and checks
   every page on a server that behaves as GitHub Pages does. The site has not
   been deployed, and there is no deployment workflow.
+- The website's software and text are released under the MIT License
+  (`LICENSE`). The licence does not cover the geographical dataset, and the data
+  explorer now carries the dataset's source attribution and licence status.

@@ -204,4 +204,9 @@ in an SDK belongs in that SDK's repository.
 
 ## Licence
 
-Not yet assigned. See [LICENSING.md](LICENSING.md).
+The website's software and text are released under the [MIT License](LICENSE).
+Copyright (c) 2026 Fikiri SM.
+
+**The MIT License does not cover the geographical dataset**, which the built
+site contains because the explorer bundles the JavaScript SDK. No licence has
+been assigned to the dataset. See [LICENSING.md](LICENSING.md).

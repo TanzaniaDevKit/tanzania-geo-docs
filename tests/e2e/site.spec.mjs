@@ -278,6 +278,36 @@ test.describe("documentation content", () => {
     expect(ambiguous).toContain("246");
   });
 
+  test("the software is MIT licensed and the dataset is never said to be", async ({ page }) => {
+    await page.goto("/project/licensing");
+    const licensing = (await page.locator(".vp-doc").innerText()).replace(/\s+/g, " ");
+    expect(licensing).toMatch(/Software licence\s+MIT/);
+    expect(licensing).toMatch(/copyright (\(c\)|©) 2026 Fikiri SM/i);
+    expect(licensing).toContain("It does not cover the geographical dataset");
+    expect(licensing).toContain("No licence has been assigned to the dataset.");
+    expect(licensing).toContain("NBS does not endorse, own, maintain or sponsor TanzaniaGeo");
+    for (const path of ["/", "/project/licensing", "/project/faq", "/data/origin", "/explorer"]) {
+      await page.goto(path);
+      const text = (await page.locator("body").innerText()).replace(/\s+/g, " ");
+      expect(text, path).not.toMatch(/\b(data|dataset)\b[^.]{0,60}\b(is|are) (MIT|open)[- ]licensed/i);
+      expect(text, path).not.toMatch(/\b(data|dataset)\b[^.]{0,40}\b(released|licensed) under (the )?MIT/i);
+    }
+  });
+
+  test("the explorer carries the dataset's source attribution and licence status", async ({ page }) => {
+    await page.goto("/explorer");
+    const notice = page.locator('[data-notice="dataset"]');
+    await expect(notice).toBeVisible();
+    const text = (await notice.innerText()).replace(/\s+/g, " ");
+    expect(text).toContain(
+      "The TanzaniaGeo geographical dataset was compiled by consulting geographical information published in National Bureau of Statistics (NBS) books and publications.",
+    );
+    expect(text).toContain("NBS does not endorse, own, maintain or sponsor it");
+    expect(text).toContain("the dataset is not covered by that licence and has no licence assigned");
+    await expect(notice.locator('a[href="/data/origin"]')).toBeVisible();
+    await expect(notice.locator('a[href="/project/licensing"]')).toBeVisible();
+  });
+
   test("code blocks can be copied", async ({ page, context }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.goto("/guide/quick-start");

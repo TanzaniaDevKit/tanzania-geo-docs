@@ -415,6 +415,15 @@ const panes = computed<{ id: Pane; label: string }[]>(() =>
         developers, not an official register.
         <a :href="withBase('/data/quality')">Data quality and limitations</a>
       </p>
+      <p data-notice="dataset">
+        <strong>About this data.</strong> The TanzaniaGeo geographical dataset was compiled by
+        consulting geographical information published in National Bureau of Statistics (NBS) books
+        and publications. TanzaniaGeo is an independent community project: NBS does not endorse, own,
+        maintain or sponsor it. The software is MIT licensed; the dataset is not covered by that
+        licence and has no licence assigned.
+        <a :href="withBase('/data/origin')">Origin and methodology</a> ·
+        <a :href="withBase('/project/licensing')">Licensing and status</a>
+      </p>
     </footer>
   </main>
 </template>
